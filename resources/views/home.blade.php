@@ -21,7 +21,6 @@
         @endif
 
         <div class="container hero-content">
-            <p class="hero-kicker">Rwanda's real estate platform</p>
             <h1>Real estate in Rwanda, <span>made simple.</span></h1>
             <p class="hero-sub">Buy, rent, sell and manage property with verified agents and smart tools, all in one place.</p>
 
