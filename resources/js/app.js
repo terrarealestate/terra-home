@@ -3,12 +3,14 @@ import * as bootstrap from 'bootstrap';
 import 'bootstrap-icons/font/bootstrap-icons.css';
 import { initAdmin } from './admin';
 import { initSiteMedia } from './site-media';
+import { initSliders } from './slider';
 
 window.bootstrap = bootstrap;
 
 document.addEventListener('DOMContentLoaded', () => {
     initAdmin(bootstrap);
     initSiteMedia(bootstrap);
+    initSliders();
 
     // Re-open a modal after a failed submit (e.g. wrong password on account deletion)
     document.querySelectorAll('.modal[data-show-on-load]').forEach((el) =>

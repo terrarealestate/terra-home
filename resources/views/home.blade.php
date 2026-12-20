@@ -73,7 +73,7 @@
     @endif
 
     {{-- ============ EXPLORE BY DISTRICT ============ --}}
-    <section class="section" id="districts">
+    <section class="section" id="districts" data-slider data-slider-autoplay="4000">
         <div class="container">
             <div class="section-head" data-reveal>
                 <div>
@@ -83,9 +83,9 @@
                 <a href="{{ $links['marketplace'] }}" class="link-arrow">Browse all properties</a>
             </div>
 
-            <div class="district-grid">
+            <div class="district-slider" data-slider-track data-reveal tabindex="0" aria-label="Districts">
                 @foreach (config('terra.districts') as $district)
-                    <a href="{{ $links['marketplace'] }}?q={{ urlencode($district['name']) }}" class="district-tile" data-reveal>
+                    <a href="{{ $links['marketplace'] }}?q={{ urlencode($district['name']) }}" class="district-tile">
                         <img src="{{ \App\Support\Media::url($district['image']) }}" alt="{{ $district['alt'] ?? '' }}" loading="lazy">
                         <span class="district-info">
                             <span class="district-region">{{ $district['region'] }}</span>
@@ -94,6 +94,11 @@
                         <span class="district-arrow" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
                     </a>
                 @endforeach
+            </div>
+
+            <div class="slider-nav">
+                <button type="button" class="slider-btn" data-slider-prev aria-label="Previous districts"><i class="bi bi-arrow-left" aria-hidden="true"></i></button>
+                <button type="button" class="slider-btn" data-slider-next aria-label="Next districts"><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
             </div>
         </div>
     </section>
