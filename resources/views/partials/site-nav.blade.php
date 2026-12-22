@@ -3,7 +3,7 @@
     $contact = config('terra.contact');
     $nav = [
         ['label' => 'Marketplace', 'href' => $links['marketplace']],
-        ['label' => 'Rentals', 'href' => $links['rent']],
+        ['label' => 'Manage Rentals', 'href' => $links['rent']],
         ['label' => 'Brokerage', 'href' => $links['brokerage']],
         ['label' => 'About', 'href' => route('about'), 'active' => request()->routeIs('about')],
         ['label' => 'News', 'href' => route('news.index'), 'active' => request()->routeIs('news.*', 'videos')],
