@@ -5,7 +5,7 @@
 //
 // Auto-slide: set data-slider-autoplay="<ms>" on [data-slider]. It advances one
 // tile per interval and loops back to the start. It pauses while the slider is
-// hovered, touched or focused, while it is off-screen or the tab is hidden, and
+// hovered (on a tile), touched or focused, while it is off-screen or the tab is hidden, and
 // stays off for people who prefer reduced motion.
 export function initSliders() {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -57,9 +57,15 @@ export function initSliders() {
 
         if (!interval || reduceMotion) return;
 
-        slider.addEventListener('mouseenter', () => hold('hover', true));
-        slider.addEventListener('mouseleave', () => hold('hover', false));
-        slider.addEventListener('focusin', () => hold('focus', true));
+        // Hover pauses only while the pointer is on a tile, not anywhere in the section.
+        const tileOf = (el) => {
+            while (el && el.parentElement !== track) el = el.parentElement;
+            return el;
+        };
+        track.addEventListener('mouseover', (e) => { if (tileOf(e.target)) hold('hover', true); });
+        track.addEventListener('mouseout', (e) => { if (!tileOf(e.relatedTarget)) hold('hover', false); });
+        // Keyboard focus only: a mouse click on prev/next shouldn't pause it.
+        slider.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) hold('focus', true); });
         slider.addEventListener('focusout', (e) => { if (!slider.contains(e.relatedTarget)) hold('focus', false); });
         track.addEventListener('touchstart', () => hold('touch', true), { passive: true });
         track.addEventListener('touchend', () => setTimeout(() => hold('touch', false), interval), { passive: true });

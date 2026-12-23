@@ -21,8 +21,8 @@
         @endif
 
         <div class="container hero-content">
-            <h1>Real estate in Rwanda, <span>made simple.</span></h1>
-            <p class="hero-sub">Buy, rent, sell and manage property with verified agents and smart tools, all in one place.</p>
+            <h1>Simple way to <span>Buy, Sell, Rent and Manage</span></h1>
+            <p class="hero-sub">Houses, apartments, land and other properties in Rwanda, all in one place.</p>
 
             <div class="hero-search" data-search-tabs>
                 <div class="hero-search-tabs" role="tablist" aria-label="What are you looking for?">
@@ -137,60 +137,6 @@
 
     {{-- ============ STATS ============ --}}
     @include('partials.stats-band', ['stats' => config('terra.stats')])
-
-    {{-- ============ WHY TERRA ============ --}}
-    <section class="section" id="why-terra">
-        <div class="container">
-            <div class="row g-5 align-items-center">
-                <div class="col-lg-6" data-reveal>
-                    <div class="why-media">
-                        <img src="{{ config('terra.images.why') }}" alt="Modern property interior" loading="lazy">
-                    </div>
-                </div>
-                <div class="col-lg-6" data-reveal>
-                    <p class="eyebrow">Why Terra</p>
-                    <h2 class="section-title">Property decisions are easier when everything is connected.</h2>
-                    <p class="section-lead mb-4">Terra is more than a listing website. We bring discovery, professional advice and day-to-day management into one place.</p>
-
-                    <ul class="why-list">
-                        @foreach (config('terra.why') as $item)
-                            <li>
-                                <i class="bi {{ $item['icon'] }}" aria-hidden="true"></i>
-                                <div>
-                                    <h3>{{ $item['title'] }}</h3>
-                                    <p>{{ $item['text'] }}</p>
-                                </div>
-                            </li>
-                        @endforeach
-                    </ul>
-
-                    <a href="{{ route('about') }}" class="btn btn-outline-dark mt-4">About Terra</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    {{-- ============ HOW IT WORKS ============ --}}
-    <section class="section bg-surface" id="how">
-        <div class="container">
-            <div class="section-head" data-reveal>
-                <div>
-                    <p class="eyebrow">How it works</p>
-                    <h2 class="section-title">From first search to managing your investment</h2>
-                </div>
-                <p class="section-lead">Four steps, and Terra supports you through each one.</p>
-            </div>
-            <ol class="steps" data-reveal>
-                @foreach (config('terra.steps') as $i => $step)
-                    <li class="step">
-                        <span class="step-num">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
-                        <h3>{{ $step['title'] }}</h3>
-                        <p>{{ $step['text'] }}</p>
-                    </li>
-                @endforeach
-            </ol>
-        </div>
-    </section>
 
     {{-- ============ PARTNERS ============ --}}
     @include('partials.partners')

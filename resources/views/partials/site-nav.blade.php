@@ -37,7 +37,7 @@
             <div class="site-menu-foot d-xl-none">
                 <a href="tel:{{ $contact['phone_raw'] }}" class="site-menu-contact"><span>Call us</span>{{ $contact['phone'] }}</a>
                 <a href="mailto:{{ $contact['email'] }}" class="site-menu-contact"><span>Email</span>{{ $contact['email'] }}</a>
-                <a href="{{ $links['marketplace'] }}" class="btn btn-primary w-100 mt-3">Find a property</a>
+                <a href="{{ $links['marketplace'] }}" class="btn btn-primary w-100 mt-3">View all properties</a>
             </div>
         </nav>
 
@@ -50,7 +50,7 @@
             @else
                 <a href="{{ route('login') }}" class="header-icon" title="Log in" aria-label="Log in"><i class="bi bi-person"></i></a>
             @endauth
-            <a href="{{ $links['marketplace'] }}" class="btn btn-primary header-cta d-none d-md-inline-flex">Find a property</a>
+            <a href="{{ $links['marketplace'] }}" class="btn btn-primary header-cta d-none d-md-inline-flex">View all properties</a>
             <button class="header-icon menu-toggle d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#siteMenu" aria-controls="siteMenu" aria-label="Open menu">
                 <i class="bi bi-list"></i>
             </button>
