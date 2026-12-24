@@ -6,7 +6,7 @@
 @section('content')
     @include('admin.partials.page-header', [
         'title' => 'Partners',
-        'subtitle' => 'Logos in the "Our partners" strip on the home and about pages.',
+        'subtitle' => 'Logos in the "We are Trusted by" strip on the home and about pages.',
         'actions' => [['url' => route('admin.partners.create'), 'label' => 'Add partner', 'icon' => 'bi-plus-lg']],
     ])
 
