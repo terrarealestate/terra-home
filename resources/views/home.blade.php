@@ -22,7 +22,7 @@
 
         <div class="container hero-content">
             <h1>Simple way to <span>Buy, Sell, Rent and Manage</span></h1>
-            <p class="hero-sub">Houses, apartments, land and other properties in Rwanda, all in one place.</p>
+            <p class="hero-sub">Houses, apartments, land and other properties, all in one place.</p>
 
             <div class="hero-search" data-search-tabs>
                 <div class="hero-search-tabs" role="tablist" aria-label="What are you looking for?">

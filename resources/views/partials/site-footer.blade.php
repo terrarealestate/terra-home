@@ -7,7 +7,7 @@
         <div class="footer-top">
             <div>
                 <a href="{{ route('home') }}" class="footer-logo"><x-application-logo /></a>
-                <p class="footer-statement">Rwanda's real estate ecosystem, connecting owners, buyers, tenants, investors and professionals through trusted services and technology.</p>
+                <p class="footer-statement">A real estate ecosystem, connecting owners, buyers, tenants, investors and professionals through trusted services and technology.</p>
             </div>
             <div class="footer-contact">
                 <a href="tel:{{ $contact['phone_raw'] }}" class="footer-big-link">{{ $contact['phone'] }}</a>
