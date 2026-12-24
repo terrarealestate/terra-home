@@ -73,7 +73,7 @@
     @endif
 
     {{-- ============ EXPLORE BY DISTRICT ============ --}}
-    <section class="section" id="districts" data-slider data-slider-autoplay="4000">
+    <section class="section" id="districts" data-slider data-slider-flow="45">
         <div class="container">
             <div class="section-head" data-reveal>
                 <div>

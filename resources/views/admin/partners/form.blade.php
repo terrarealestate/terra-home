@@ -42,7 +42,7 @@
                     @include('admin.partials.image-field', [
                         'name' => 'logo', 'label' => 'Logo image', 'wide' => true,
                         'current' => $partner->logoUrl(), 'removeName' => 'remove_logo',
-                        'help' => 'Transparent PNG or WebP, up to 2 MB. Shown in greyscale until hovered.',
+                        'help' => 'Transparent PNG or WebP, up to 2 MB.',
                     ])
                 </div>
             </section>

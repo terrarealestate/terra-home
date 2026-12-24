@@ -93,6 +93,9 @@ h1, h2, h3, h4, .h1, .h2, .h3, .h4 { letter-spacing: -.02em; }
 }
 .section { padding: 5rem 0; }
 @include media-breakpoint-down(md) { .section { padding: 3.5rem 0; } }
+// Bootstrap's widest gutter is wider than the container's padding, which made pages
+// scroll sideways on phones. Keep it for large screens only.
+@include media-breakpoint-down(lg) { .g-5, .gx-5 { --bs-gutter-x: 1.5rem; } }
 .section-title { font-size: clamp(1.9rem, 3.4vw, 3rem); font-weight: 600; line-height: 1.1; margin: 0; max-width: 20ch; }
 .section-lead { color: var(--terra-muted); font-size: .98rem; line-height: 1.7; max-width: 46ch; margin: 0; }
 .section-title + .section-lead { margin-top: 1rem; }
@@ -112,22 +115,39 @@ h1, h2, h3, h4, .h1, .h2, .h3, .h4 { letter-spacing: -.02em; }
 // ---------- Header ----------
 .site-header {
     position: fixed; top: 0; left: 0; right: 0; z-index: 1030;
-    color: var(--terra-navy-950); background: #fff; overflow: hidden; // clips the navy logo panel to the bar
-    transition: box-shadow .35s, padding .35s;
-    padding: 1.15rem 0;
+    --header-pad-x: clamp(1.25rem, 3vw, 3rem);
+    color: var(--terra-navy-950); background: #fff;
+    transition: box-shadow .35s;
     &.is-solid {
-        padding: .6rem 0;
         box-shadow: 0 1px 0 rgba(6, 18, 49, .06), 0 10px 30px rgba(6, 18, 49, .12);
+        .site-topbar { height: 0; visibility: hidden; }
     }
+}
+// Contact strip above the menu (tablet and up); folds away once the page scrolls.
+.site-topbar {
+    height: 2.25rem; overflow: hidden; background: var(--terra-navy-950); // same navy as the logo panel
+    color: rgba(255, 255, 255, .8); font-size: .78rem; font-weight: 500;
+    transition: height .35s, visibility .35s;
+    a { color: inherit; text-decoration: none; transition: color .2s; &:hover, &:focus-visible { color: #fff; } }
+    i { margin-right: .5rem; }
+}
+.site-topbar-inner {
+    display: flex; align-items: center; justify-content: space-between; height: 2.25rem; padding: 0 var(--header-pad-x);
+    > div { display: flex; align-items: center; gap: 1.75rem; white-space: nowrap; }
+}
+.site-topbar-socials {
+    display: flex; align-items: center; gap: .15rem; margin-right: -.45rem; // icons line up with the bar's right edge
+    a { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; font-size: .9rem; }
+    i { margin: 0; line-height: 1; }
 }
 .site-header-inner {
     position: relative; display: flex; align-items: center; gap: 2rem;
-    --header-pad-x: clamp(1.25rem, 3vw, 3rem);
-    padding: 0 var(--header-pad-x);
+    padding: .6rem var(--header-pad-x);
+    overflow: hidden; // clips the navy logo panel to the bar
 }
 .site-logo { display: inline-flex; align-items: center; flex-shrink: 0; img { height: 40px; width: auto; } }
 // Navy panel behind the header logo: from the screen's left edge to just past the
-// logo, full bar height (the header's overflow: hidden trims the overshoot).
+// logo, full bar height (overflow: hidden on the bar trims the overshoot).
 .site-header-inner > .site-logo {
     position: relative; z-index: 0;
     &::before {
@@ -155,11 +175,6 @@ h1, h2, h3, h4, .h1, .h2, .h3, .h4 { letter-spacing: -.02em; }
     }
 }
 .site-header-actions { display: flex; align-items: center; gap: .5rem; margin-left: auto; }
-.header-phone {
-    align-items: center; gap: .5rem; margin-right: .75rem;
-    color: var(--terra-navy-950); text-decoration: none; font-size: .8rem; font-weight: 500; letter-spacing: .02em;
-    &:hover { color: var(--terra-orange); }
-}
 .header-icon {
     display: inline-grid; place-items: center; width: 42px; height: 42px;
     color: var(--terra-navy-950); background: none; border: 1px solid rgba(6, 18, 49, .2); border-radius: 50%;
@@ -200,9 +215,11 @@ h1, h2, h3, h4, .h1, .h2, .h3, .h4 { letter-spacing: -.02em; }
 // ---------- Home hero (full screen) ----------
 .hero {
     position: relative; min-height: min(100vh, 1000px); min-height: min(100svh, 1000px);
-    display: flex; flex-direction: column; justify-content: flex-end;
+    display: flex; flex-direction: column;
     background-size: cover; background-position: center;
-    color: #fff; padding: 9rem 0 0; isolation: isolate; overflow: hidden;
+    color: #fff; isolation: isolate; overflow: hidden;
+    padding-top: 3.8rem; // height of the fixed header (menu bar, plus the contact strip from md up)
+    @include media-breakpoint-up(md) { padding-top: 6.3rem; }
     &::before {
         content: ""; position: absolute; inset: 0; z-index: 1;
         background:
@@ -211,7 +228,7 @@ h1, h2, h3, h4, .h1, .h2, .h3, .h4 { letter-spacing: -.02em; }
     }
     > .container { position: relative; z-index: 2; }
 }
-.hero-content { padding-bottom: 4rem; }
+.hero-content { margin-block: auto; padding-block: 3rem; } // centred between the header and the bottom strip
 .hero-kicker {
     text-transform: uppercase; letter-spacing: .24em; font-size: .72rem; font-weight: 600;
     color: rgba(255, 255, 255, .8); margin-bottom: 1.5rem;
@@ -219,11 +236,11 @@ h1, h2, h3, h4, .h1, .h2, .h3, .h4 { letter-spacing: -.02em; }
     &::before { content: ""; width: 28px; height: 1px; background: var(--terra-orange); }
 }
 .hero h1 {
-    color: #fff; font-weight: 600; line-height: 1.02; letter-spacing: -.035em;
-    font-size: clamp(2.2rem, 5.2vw, 4.5rem); max-width: 24ch; margin: 0 0 1.5rem;
+    color: #fff; font-weight: 600; line-height: 1.1;
+    font-size: clamp(1.9rem, 3.4vw, 3rem); max-width: 28ch; margin: 0 0 1.25rem; // same size as .section-title
     span { display: block; font-weight: 300; }
 }
-.hero-sub { font-size: clamp(1rem, 1.3vw, 1.15rem); color: rgba(255, 255, 255, .92); max-width: 46ch; margin-bottom: 2.5rem; line-height: 1.6; }
+.hero-sub { font-size: clamp(1rem, 1.3vw, 1.15rem); color: rgba(255, 255, 255, .92); max-width: 64ch; margin-bottom: 2.5rem; line-height: 1.6; }
 
 .hero-search { max-width: 760px; }
 .hero-search-tabs {
@@ -263,7 +280,7 @@ h1, h2, h3, h4, .h1, .h2, .h3, .h4 { letter-spacing: -.02em; }
 }
 
 // ---------- District tiles ----------
-// One-row slider: native horizontal scroll with snapping (swipe / trackpad),
+// One-row slider that slides continuously; swipe and trackpad work too,
 // plus prev/next buttons (resources/js/slider.js). The next tile peeks in on
 // small screens so it's obvious there is more to see.
 .slider-nav { display: flex; justify-content: center; gap: .75rem; margin-top: 2rem; }
@@ -285,6 +302,7 @@ h1, h2, h3, h4, .h1, .h2, .h3, .h4 { letter-spacing: -.02em; }
     @include media-breakpoint-up(md) { --per-view: 2.5; }
     @include media-breakpoint-up(lg) { --per-view: 4; }
     @media (prefers-reduced-motion: reduce) { scroll-behavior: auto; }
+    &.is-flowing { scroll-snap-type: none; scroll-behavior: auto; } // slider.js moves it continuously
 }
 .district-tile {
     position: relative; display: block; aspect-ratio: 1 / 1; overflow: hidden; color: #fff; text-decoration: none;
@@ -392,7 +410,8 @@ h1, h2, h3, h4, .h1, .h2, .h3, .h4 { letter-spacing: -.02em; }
     @include media-breakpoint-up(md) { grid-template-columns: repeat(4, 1fr); }
 }
 .stat {
-    padding: 0 1.75rem; border-left: 1px solid rgba(255, 255, 255, .15);
+    padding: 0 clamp(.9rem, 4vw, 1.75rem); border-left: 1px solid rgba(255, 255, 255, .15);
+    min-width: 0; // long labels wrap instead of widening the page on narrow phones
     .value { font-size: clamp(2.6rem, 4.6vw, 4rem); font-weight: 300; letter-spacing: -.04em; line-height: 1; }
     .suffix { color: var(--terra-orange); font-weight: 400; margin-left: .05em; }
     .label { color: rgba(255, 255, 255, .6); font-size: .7rem; text-transform: uppercase; letter-spacing: .18em; font-weight: 600; margin-top: 1rem; }
@@ -420,8 +439,7 @@ h1, h2, h3, h4, .h1, .h2, .h3, .h4 { letter-spacing: -.02em; }
 }
 .partner-logo {
     display: grid; place-items: center; height: 130px; padding: 1.5rem; text-decoration: none;
-    img { max-width: 100%; max-height: 46px; width: auto; filter: grayscale(1); opacity: .55; transition: filter .3s, opacity .3s; }
-    &:hover, &:focus-visible { img { filter: none; opacity: 1; } }
+    img { max-width: 100%; max-height: 64px; width: auto; }
     &:focus-visible { outline: 2px solid var(--terra-orange); outline-offset: -4px; }
 }
 .partner-name { font-weight: 600; color: var(--terra-ink); opacity: .6; text-align: center; font-size: .85rem; letter-spacing: .04em; }

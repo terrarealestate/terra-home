@@ -12,6 +12,23 @@
     ];
 @endphp
 <header class="site-header" data-site-header>
+    <div class="site-topbar d-none d-md-block">
+        <div class="site-topbar-inner">
+            <div>
+                <a href="tel:{{ $contact['phone_raw'] }}"><i class="bi bi-telephone" aria-hidden="true"></i>{{ $contact['phone'] }}</a>
+                <a href="mailto:{{ $contact['email'] }}"><i class="bi bi-envelope" aria-hidden="true"></i>{{ $contact['email'] }}</a>
+            </div>
+            <div>
+                <span><i class="bi bi-clock" aria-hidden="true"></i>{{ $contact['hours'] }}</span>
+                <span class="site-topbar-socials">
+                    <a href="{{ $contact['whatsapp'] }}" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></a>
+                    @foreach (config('terra.socials') as $social)
+                        <a href="{{ $social['url'] }}" target="_blank" rel="noopener" title="{{ $social['label'] }}" aria-label="{{ $social['label'] }}"><i class="bi {{ $social['icon'] }}" aria-hidden="true"></i></a>
+                    @endforeach
+                </span>
+            </div>
+        </div>
+    </div>
     <div class="site-header-inner">
         <a class="site-logo" href="{{ route('home') }}" aria-label="Terra home">
             <x-application-logo />
@@ -42,9 +59,6 @@
         </nav>
 
         <div class="site-header-actions">
-            <a href="tel:{{ $contact['phone_raw'] }}" class="header-phone d-none d-xxl-inline-flex">
-                <i class="bi bi-telephone"></i> {{ $contact['phone'] }}
-            </a>
             @auth
                 <a href="{{ Auth::user()->is_admin ? route('admin.dashboard') : route('dashboard') }}" class="header-icon" title="My account" aria-label="My account"><i class="bi bi-person"></i></a>
             @else
