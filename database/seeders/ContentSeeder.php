@@ -36,7 +36,7 @@ class ContentSeeder extends Seeder
                 ['rentals', true, 'Can I manage several buildings and tenants?', 'Yes. Smart Rental Management covers buildings, units, tenants, leases, rent collection, payments and maintenance in one dashboard.'],
                 ['rentals', false, 'Where do I log in to rental management?', 'Rental management runs at rent.terra.rw. Use the "Manage Rentals" link in the menu to open it.'],
                 ['support', false, 'How quickly will you reply?', 'On WhatsApp we typically reply within minutes during working hours. Emails and contact-form messages are answered within 24 hours.'],
-                ['support', false, 'What are your working hours?', 'Monday to Friday 9:00 AM – 6:00 PM and Saturday 10:00 AM – 2:00 PM. We are closed on Sundays.'],
+                ['support', false, 'What are your working hours?', 'Monday to Friday 8:00 AM – 6:00 PM and Saturday 10:00 AM – 2:00 PM. We are closed on Sundays.'],
             ];
 
             foreach ($faqs as $i => [$category, $home, $question, $answer]) {

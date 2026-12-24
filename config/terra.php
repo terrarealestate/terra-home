@@ -48,9 +48,9 @@ return [
         'phone_raw' => '+250796511725',
         'whatsapp' => 'https://wa.me/250796511725',
         'email' => 'terraltd.rd@gmail.com',
-        'hours' => 'Mon – Fri: 9:00 AM – 6:00 PM',
+        'hours' => 'Mon – Fri: 8:00 AM – 6:00 PM',
         'office_hours' => [
-            'Monday – Friday' => '9:00 AM – 6:00 PM',
+            'Monday – Friday' => '8:00 AM – 6:00 PM',
             'Saturday' => '10:00 AM – 2:00 PM',
             'Sunday' => 'Closed',
         ],
