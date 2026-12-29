@@ -4,6 +4,7 @@ import 'bootstrap-icons/font/bootstrap-icons.css';
 import { initAdmin } from './admin';
 import { initSiteMedia } from './site-media';
 import { initSliders } from './slider';
+import { initTerraAi } from './terra-ai';
 
 window.bootstrap = bootstrap;
 
@@ -11,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initAdmin(bootstrap);
     initSiteMedia(bootstrap);
     initSliders();
+    initTerraAi(bootstrap);
 
     // Re-open a modal after a failed submit (e.g. wrong password on account deletion)
     document.querySelectorAll('.modal[data-show-on-load]').forEach((el) =>

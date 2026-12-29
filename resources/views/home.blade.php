@@ -21,8 +21,8 @@
         @endif
 
         <div class="container hero-content">
-            <h1>Simple way to <span>Buy, Sell, Rent and Manage</span></h1>
-            <p class="hero-sub">Houses, apartments, land and other properties, all in one place.</p>
+            <h1>The Platform for All Real Estate Needs in Rwanda</h1>
+            <p class="hero-sub">Where Real Estate Meets Technology</p>
 
             <div class="hero-search" data-search-tabs>
                 <div class="hero-search-tabs" role="tablist" aria-label="What are you looking for?">
@@ -37,6 +37,11 @@
                     <input id="q" name="q" type="search" placeholder="{{ $searchTabs[0]['placeholder'] }}">
                     <button type="submit" class="btn btn-primary">Search</button>
                 </form>
+                @if (config('terra.ai.enabled'))
+                <button type="button" class="hero-ai" data-ai-open aria-haspopup="dialog">
+                    <i class="bi bi-stars" aria-hidden="true"></i> Not sure where to start? <span>Ask Terra AI</span>
+                </button>
+                @endif
             </div>
         </div>
 

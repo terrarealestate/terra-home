@@ -38,6 +38,13 @@ return [
         'timeout' => 3,                                     // seconds; keeps the home page fast if the API is slow
     ],
 
+    // Terra AI (app/Services/TerraAi.php) calls the platforms in 'links' above.
+    // Keep it off until the live marketplace has /api/ai/assistant, or every search fails.
+    'ai' => [
+        'enabled' => (bool) env('TERRA_AI_ENABLED', false),
+        'timeout' => (int) env('TERRA_AI_TIMEOUT', 20), // seconds to wait for the marketplace assistant
+    ],
+
     'logo' => env('TERRA_LOGO_URL', 'https://www.terra.rw/front/assets/img/logo/logo-wc.png'),
     // Browser-tab icon. Set TERRA_FAV_LOGO_URL empty to use public/favicon.ico instead.
     'fav-logo' => env('TERRA_FAV_LOGO_URL', 'https://www.terra.rw/front/assets/img/logo/logo.png'),

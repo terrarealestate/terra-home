@@ -28,6 +28,7 @@
 
     @include('partials.site-footer')
     @include('partials.video-modal')
+    @includeWhen(config('terra.ai.enabled'), 'partials.terra-ai')
 
     <a class="chat-fab btn rounded-pill d-flex align-items-center gap-2 px-3 py-2"
        href="{{ config('terra.contact.whatsapp') }}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">

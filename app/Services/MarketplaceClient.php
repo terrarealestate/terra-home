@@ -130,7 +130,7 @@ class MarketplaceClient
         ];
     }
 
-    private function safeUrl(mixed $value): ?string
+    public function safeUrl(mixed $value): ?string
     {
         if (! is_string($value) || ! filter_var($value, FILTER_VALIDATE_URL)) {
             return null;

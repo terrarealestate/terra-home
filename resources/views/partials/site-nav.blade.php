@@ -59,6 +59,11 @@
         </nav>
 
         <div class="site-header-actions">
+            @if (config('terra.ai.enabled'))
+            <button type="button" class="header-ai" data-ai-open aria-haspopup="dialog" title="Ask Terra AI" aria-label="Ask Terra AI">
+                <i class="bi bi-stars" aria-hidden="true"></i><span>Terra AI</span>
+            </button>
+            @endif
             @auth
                 <a href="{{ Auth::user()->is_admin ? route('admin.dashboard') : route('dashboard') }}" class="header-icon" title="My account" aria-label="My account"><i class="bi bi-person"></i></a>
             @else
